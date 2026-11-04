@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <windows.h>
 
 int choix;
 float prix_adulte = 9.0;
@@ -32,11 +31,13 @@ void horaires() {
 void tarifs() {
     printf("\nTarifs :\n");
     printf("9€ par personne, 5€ pour les moins de 14 ans, 7€ pour les 65 ans et plus\n");
-    printf("Une réduction de 10%% s'applique pour les groupes de 5 personnes ou plus.\n")
+    printf("Une réduction de 10%% s'applique pour les groupes de 5 personnes ou plus.\n");
 }
 
 float prix_pers(int age) {
-    if (age < 14)
+    if (age == 0)
+        return 0;
+    else if (age < 14)
         return prix_enfant;
     else if (age >= 65)
         return prix_65a;
@@ -45,7 +46,7 @@ float prix_pers(int age) {
 }
 
 void reservation() {
-    int total = 0;
+    float total = 0.0;
     int age = 0;
     int pers_n = 1;
     printf("\nRéserver : \n\n");
@@ -54,19 +55,18 @@ void reservation() {
     total += prix_pers(age);
     while (age != 0) {
         pers_n++;
-        printf("Entrer l'âge de la %de personne: ", pers_n);
+        printf("Entrer l'âge de la %de personne (0 pour terminer) : ", pers_n);
         scanf("%d", &age);
         total += prix_pers(age);
     }
     if (pers_n >= 5) {
         total *= .9;
     }
-    printf("Total à payer : %d€", total);
+    printf("Total à payer : %.2f€\n", total);
 }
 
 int main() {
-    SetConsoleOutputCP(CP_UTF8);
-
+    int choix = -1;
     while (choix != 0){
         choix = menu();
         if (choix == 1) {
