@@ -1,4 +1,4 @@
-
+use std::io::Write;
 use std::io;
 
 const PRIX_ADULTE: f32 = 9.0;
