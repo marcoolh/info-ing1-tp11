@@ -42,40 +42,35 @@ fn prix_pers(age: i32) -> f32 {
     }
 }
 
+
 fn reservation() {
     let mut total: f32 = 0.0;
-    let mut age: i32;
     let mut pers_n: i32 = 0;
 
     println!("\nRéserver :");
-    print!("Entrer l'âge de la première personne: ");
-    let mut input = String::new();
-    io::stdin().read_line(&mut input).expect("erreur de lecture");
-    age = input.trim().parse().expect("pas un nombre");
-    total += prix_pers(age);
-    loop {
-        print!("Entrer l'âge de la personne (0 pour terminer) : ");
 
+    loop {
+        if pers_n == 0 {
+            print!("\nEntrer l'âge de la première personne: ");
+        } else {
+            print!("Entrer l'âge de la {}e personne (0 pour terminer) : ", pers_n + 1);
+        }
+        io::stdout().flush().expect("erreur d'affichage");
         let mut input = String::new();
         io::stdin().read_line(&mut input).expect("erreur de lecture");
-
-        age = input.trim().parse().expect("pas un nombre");
-
+        let age: i32 = input.trim().parse().expect("pas un nombre");
         if age == 0 {
             break;
         }
-
         total += prix_pers(age);
         pers_n += 1;
     }
-
     if pers_n >= 5 {
         total *= 0.9;
     }
-
-    println!("Nombre de personnes : {}", pers_n);
-    println!("Total à payer : {}€", total);
+    println!("Total à payer : {:.2}€", total);
 }
+
 
 fn main() {
     let mut choix = -1;
